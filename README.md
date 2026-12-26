@@ -1,43 +1,38 @@
-##Movie Review Sentiment Analysis (MRSA)
+# Movie Review Sentiment Analysis
 
-A sentiment classifier that predicts whether an IMDB movie review is positive or negative, built with classic NLP preprocessing and Naive Bayes models.
+Predicts whether an IMDB movie review is positive or negative, using classic NLP preprocessing and three Naive Bayes models.
 
-Overview
+## Dataset
 
-This project uses the IMDB dataset of 50,000 movie reviews (balanced 25k positive / 25k negative) to train and compare three Naive Bayes classifiers for binary sentiment classification.
+IMDB dataset of 50,000 movie reviews, balanced between 25,000 positive and 25,000 negative. The notebook reads it from `IMDB.csv`, which is not included in this repo.
 
-*Pipeline
--Data Loading — Reads IMDB.csv containing review and sentiment columns
--Label Encoding — Maps positive → 1, negative → 0
+## Pipeline
 
-*Text Cleaning
-Removes HTML tags (e.g. <br />)
-Strips special characters/punctuation
-Converts text to lowercase
+1. **Label encoding:** positive = 1, negative = 0
+2. **Text cleaning:** remove HTML tags and special characters, convert to lowercase
+3. **Normalization:** remove English stopwords (NLTK) and apply Snowball stemming
+4. **Features:** bag of words with `CountVectorizer` (top 2,000 features)
+5. **Split:** 80% train, 20% test (`random_state=9`)
+6. **Models:** Gaussian, Multinomial and Bernoulli Naive Bayes
+7. **Saving:** the Multinomial and Bernoulli models are saved as `.pkl` files with joblib
 
+## Results
 
-*Text Normalization
-Removes English stopwords (NLTK)
-Applies Snowball stemming
+| Model | Accuracy |
+|---|---|
+| Gaussian Naive Bayes | 74% |
+| Multinomial Naive Bayes | 84% |
+| **Bernoulli Naive Bayes** | **85%** |
 
+Bernoulli Naive Bayes performed best, likely because whether a word appears matters more here than how often it appears.
 
-*Feature Extraction — Bag-of-Words representation via CountVectorizer (top 2,000 features)
-*Train/Test Split — 80% train, 20% test (random_state=9)
-*Model Training — Trains three Naive Bayes variants:
+## Run it
 
-Gaussian Naive Bayes
-Multinomial Naive Bayes
-Bernoulli Naive Bayes
+```bash
+pip install -r Requirements jupyter
+jupyter notebook Movie_Review_Sentiment_Analysis.ipynb
+```
 
+## Tech stack
 
-
-Model Persistence — Saves Multinomial and Bernoulli models as .pkl files via joblib
-Evaluation — Compares accuracy across all three models
-
-
-Results
-
-ModelAccuracyGaussian Naive Bayes74%Multinomial Naive Bayes84%Bernoulli Naive Bayes85%
-
-Bernoulli Naive Bayes performed best, likely because the Bag-of-Words features here behave as binary presence/absence indicators, which fits the Bernoulli distribution assumption well.
-
+Python, pandas, NumPy, scikit-learn, NLTK, joblib
